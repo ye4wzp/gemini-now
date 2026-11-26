@@ -1,64 +1,74 @@
 <p align="center"><img src="GeminiNow.png" width="144" alt="Gemini Now icon"></p>
 <h1 align="center">Gemini Now</h1>
-<p align="center">打开文件夹，点一下，开始用 Antigravity CLI。</p>
-<p align="center">A lightweight macOS launcher for Antigravity CLI (<code>agy</code>). Launch from Finder’s toolbar, a project folder, or a dropped folder.</p>
-<p align="center"><a href="https://github.com/ye4wzp/gemini-now/releases/latest">下载 macOS 应用</a> · <a href="#使用方法">使用方法</a> · <a href="#从源码构建">从源码构建</a> · <a href="https://github.com/ye4wzp/gemini-now/issues">反馈问题</a></p>
+<p align="center">打开文件夹，点一下，1 秒启动 Antigravity CLI（<code>agy</code>）。</p>
+<p align="center">Launch Antigravity CLI (<code>agy</code>) from any folder with one click. A lightweight macOS Finder toolbar launcher.</p>
+<p align="center"><a href="https://github.com/ye4wzp/gemini-now/releases/latest">下载 macOS 应用</a> · <a href="#用起来有多方便">用起来有多方便</a> · <a href="#30-秒上手">30 秒上手</a> · <a href="#从源码构建">从源码构建</a> · <a href="https://github.com/ye4wzp/gemini-now/issues">反馈问题</a></p>
 
-## 它能做什么
+## 用起来有多方便
 
-不必每次打开终端、输入 `cd`、再输入 `agy`。把 **Gemini Now** 固定在 Finder 工具栏，进入项目文件夹后点一下，即可在该目录启动 Antigravity CLI（`agy`）。
+每天在多个项目之间来回切换，每次都要：
+
+> 打开 Terminal → 找路径 → 输入 `cd "/Users/.../某个带空格的项目"` → 回车 → 输入 `agy` → 回车
+
+用 **Gemini Now** 后，全过程缩短成**一步**：
+
+> **在 Finder 打开项目文件夹 → 点一下顶部工具栏图标 → 直接开始对话。**
+
+| 以前手动启动 | 用 Gemini Now |
+| --- | --- |
+| 打开终端、复制路径、敲 `cd`、敲 `agy` | 进入文件夹，点一下图标直接开工 |
+| 路径带中文、空格、引号时还得手动转义 | 任意中文/空格/特殊符号路径即点即开 |
+| 切换多个项目要在终端里反复 `cd` | 切到哪个 Finder 窗口，点一下就在哪个目录起新会话 |
+| 担心图形启动器读不到代理或自定义环境 | 自动加载你的登录 `zsh`，`~/.zshrc` 里的代理函数、别名与登录态原样生效 |
+| 怕装一堆常驻后台软件拖慢电脑 | 原生 AppleScript + Zsh，零常驻进程、零内存占用，用完即退 |
+
+还可以和 [Codex Now](https://github.com/ye4wzp/codex-now)、[Claude Code Now](https://github.com/orange2ai/claude-code-now) 并排固定在 Finder 顶部工具栏——进到任意文件夹，想用哪个 AI CLI 就点哪个，随手切换。
 
 > 为什么叫 **Gemini Now** 但启动的是 `agy`？当前 Gemini 终端开发体验已统一由 Antigravity CLI（`agy`）承载，应用沿用 **Now** 系列命名习惯，底层直接启动你的 `agy` 环境。
 
-- **Finder 工具栏启动**：应用放在“应用程序”，按住 ⌘ 拖到 Finder 顶部。
-- **随处放置**：把应用本体复制到项目文件夹，双击即在该文件夹启动。
-- **拖入文件夹**：把一个文件夹拖到应用图标上，在指定目录启动。
-- **完整沿用现有环境**：在交互式登录 `zsh` 中启动，复用你的 `agy` 安装、登录状态、配置，以及 `~/.zshrc` 中的自定义函数、别名和代理配置。
-- **轻量本地应用**：AppleScript + Zsh，无常驻后台，无额外运行时依赖，使用 macOS 自带 Terminal。
-
 这是独立社区工具，非 Google 官方产品，也不是 Antigravity CLI 或 Gemini 桌面应用的替代品。
 
-## 安装
+## 30 秒上手
 
-### 1. 准备 Antigravity CLI (`agy`)
+### 1. 确认已安装 Antigravity CLI (`agy`)
 
-先确认已在终端安装并登录 Antigravity CLI（`agy`），可在终端运行以下两条命令检查：
+先确认你在终端能正常运行 `agy`：
 
 ```sh
 agy --version
 agy
 ```
 
-如果已安装 `agy` 但命令尚未写入 `PATH`，可运行 `agy install` 配置环境路径。Gemini Now 不包含 Antigravity CLI，也不提供模型额度。
+如果已安装但命令尚未加入 `PATH`，可先运行 `agy install`。Gemini Now 不包含 Antigravity CLI，也不提供模型额度。
 
-### 2. 下载启动器
+### 2. 下载并拖到 Finder 工具栏
 
-从 [最新 Release](https://github.com/ye4wzp/gemini-now/releases/latest) 下载 `Gemini.Now.v1.0.0.macOS.zip`，解压后将 **Gemini Now.app** 拖到“应用程序”。
+1. 前往 [最新 Release](https://github.com/ye4wzp/gemini-now/releases/latest) 下载 `Gemini.Now.v1.0.0.macOS.zip`。
+2. 解压后，将 **Gemini Now.app** 拖进 **应用程序（Applications）**。
+3. **按住 ⌘ Command**，把 **Gemini Now.app** 拖到 Finder 顶部工具栏的空位上，松开鼠标再松开 ⌘。
+4. 以后进入任意项目文件夹，**点一下工具栏图标**，Terminal 会立即在当前目录启动 `agy`。
 
-首次启动可能需要允许应用控制 **Terminal**；从“应用程序”或 Finder 工具栏启动时，还可能需要允许访问 **Finder**，用于读取当前文件夹。
+首次启动时，macOS 可能会提示允许应用控制 **Terminal** 和访问 **Finder**（仅用于读取当前打开的文件夹路径）。
 
-发布包使用本地 ad-hoc 签名，**尚未经过 Apple Developer ID 签名或公证**。macOS 可能阻止首次打开；确认来源后可按系统提示在“系统设置 → 隐私与安全性”处理，或从源码自行构建。
+发布包使用本地 ad-hoc 签名，**尚未经过 Apple Developer ID 签名或公证**。如果首次打开被 macOS 拦截，确认来源后可按系统提示在“系统设置 → 隐私与安全性”中允许打开，或直接在本地从源码构建。
 
-## 使用方法
+## 三种随手可用的方式
 
-### 推荐：放进 Finder 顶部工具栏
+除了放在 Finder 顶部工具栏，还有两种顺手用法：
 
-1. 在 Finder 的“应用程序”中找到 **Gemini Now.app**。
-2. **按住 ⌘ Command**，将图标拖到 Finder 顶部工具栏的空位。
-3. 松开鼠标，再松开 ⌘。
-4. 进入任意项目文件夹，点击工具栏上的 Gemini Now。
+### 1. 固定在 Finder 工具栏（最推荐）
 
-Terminal 会打开一个会话，并在当前文件夹启动 `agy`。
+一次拖上去，整个电脑的任意目录都能一键启动，不用每个项目单独折腾。
 
-### 在每个项目里放一个图标
+### 2. 把图标直接放进常用项目文件夹
 
-把应用本体复制到项目文件夹后双击。可以复制多份，不需要把源码、图标文件一起复制。
+把 `Gemini Now.app` 本体复制一份放进某个高频项目目录，以后双击它就在该目录直接启动。可以复制多份，不需要连带源码一起复制。
 
-**请复制 `.app` 本体，不要创建替身。** 替身仍指向原应用，无法用替身所在目录决定工作目录。
+**请复制 `.app` 本体，不要创建替身。** 替身仍指向原应用位置，无法通过替身所在目录定位工作目录。
 
-### 把文件夹拖到图标上
+### 3. 直接把文件夹拖到图标上
 
-一次拖入一个文件夹。文件和多个文件夹会得到提示，不会启动多个会话。
+看到哪个文件夹想让 AI 处理，直接把它拖到 Gemini Now 图标上松手即可（一次拖入一个文件夹；拖入文件或多个文件夹会收到提示，避免误开多个会话）。
 
 ### 工作目录规则
 
@@ -71,7 +81,7 @@ Terminal 会打开一个会话，并在当前文件夹启动 `agy`。
 
 Finder 的“最近使用”等虚拟视图不一定对应真实文件夹；建议先打开具体项目目录。Dock 和工具栏快捷入口均指向应用本体，目录选择仍遵循上表。
 
-## 配置与权限
+## 环境兼容与安全边界
 
 启动器通过交互式登录 `zsh` 加载你的终端环境（包括 `~/.zprofile` 和 `~/.zshrc`），在目标目录执行：
 
@@ -80,12 +90,10 @@ cd -- "目标文件夹"
 agy
 ```
 
-它**不指定模型**，**不添加跳过确认（如 `--dangerously-skip-permissions`）或关闭沙箱的参数**，也不改写 Antigravity CLI 的账号、配置和历史。实际权限与代理设置完全由现有 `agy` 及 shell 配置决定：
-
-- 如果你在 `~/.zshrc` 中为 `agy` 定义了自定义函数或别名（例如代理封装），Gemini Now 会直接沿用，与你在终端中手动输入 `agy` 的行为保持一致。
-- 如果尚未将 `agy` 写入 `PATH`，启动器会自动补充查找 `~/.local/bin`、`/Applications/Gemini.app/Contents/Helpers`、`~/.antigravity/antigravity/bin` 等常见路径。
-
-启动器本身不添加遥测或联网逻辑；Antigravity CLI 及 shell 启动配置仍按各自设置运行。
+- **完全沿用你的现有终端配置**：你在 `~/.zshrc` 中为 `agy` 写的代理包装函数、自定义别名、环境变量和账号登录态全部自动继承，点图标的效果和你手动开终端敲 `agy` 一致。
+- **不擅自放宽权限**：不指定模型，不附加 `--dangerously-skip-permissions` 等跳过确认或关闭沙箱的参数，不改写 Antigravity CLI 的配置与历史。
+- **自动兜底常见安装路径**：即使还没手动改 `PATH`，也会自动补充查找 `~/.local/bin`、`/Applications/Gemini.app/Contents/Helpers`、`~/.antigravity/antigravity/bin` 等常见路径。
+- **零联网、零遥测**：启动器本身仅做目录定位和打开终端，不包含任何遥测或额外联网逻辑。
 
 当前仅支持 **macOS + Terminal**。Finder 目录切换、真实 `agy` 与 shell 函数/别名兼容，以及含中文、空格、引号和 `$` 的目录，已在开发机验证。其他 macOS 版本和 Intel Mac 尚未逐一实机验证。
 
